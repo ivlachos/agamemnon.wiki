@@ -119,3 +119,7 @@ resources: <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;MEM_MB: 1 <br/>
   &nbsp;&nbsp;&nbsp;&nbsp;TPS: 8 <br/>
 
+The TPS (threads per sample) parameter defines the number of threads per sample. You can set this value based on your resources. <br/>
+
+
+***
