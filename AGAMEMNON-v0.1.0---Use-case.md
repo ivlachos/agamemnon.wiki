@@ -121,5 +121,14 @@ resources: <br/>
 
 The TPS (threads per sample) parameter defines the number of threads per sample. You can set this value based on your resources. <br/>
 
+After the completion of the config.yml file, navigate to /linux-os/methods/AGAMEMNON-v0.1.0/ directory and execute the following command:
+
+`snakemake --snakefile AGAMEMNON --cores 24 --resources mem_mb=140000`
+
+The command above will execute AGAMEMNON for the full list of our samples (4 carcinoma, 4 healthy controls) and will use 24 threads simultaneously. The "mem_mb" flag tells SNAKEMAKE that it can allocate up to 140GB of RAM (in total). Inside AGAMEMNON, we estimate the RAM needed for each of the samples based on the index size. 
+
+In our example, AGAMEMNON will need ~38 GB of RAM per sample. Given that we allocate 140GB in total and 24 cores (and 8 TPS), AGAMEMNON has the resources needed to analyze three samples in parallel. <br/>
+
+Feel free, to define TPS, --cores and mem_mb (in MBs) bases on your resources!
 
 ***
