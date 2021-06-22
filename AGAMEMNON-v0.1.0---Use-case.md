@@ -129,6 +129,10 @@ The command above will execute AGAMEMNON for the full list of our samples (4 car
 
 In our example, AGAMEMNON will need ~38 GB of RAM per sample. Given that we allocate 140GB in total and 24 cores (and 8 TPS), AGAMEMNON has the resources needed to analyze three samples in parallel. <br/>
 
-Feel free, to define TPS, --cores and mem_mb (in MBs) bases on your resources!
+Feel free, to define TPS, --cores and mem_mb (in MBs) bases on your resources! </br>
+
+When the execution of AGAMEMNON is over, move to the "/linux-os/tutorial_results" directory and you'll find nine folders. <br/>
+
+One folder comprising results for each of the samples we analyzed and one folder namely "final" comprising the final abundance estimation file (i.e., one microbial genome per line together with its full NCBI lineage and its read counts) for each of the samples.
 
 ***
