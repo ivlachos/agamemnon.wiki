@@ -1,7 +1,3 @@
-# **AGAMEMNON v0.1.0 - User case**
-
-<br/>
-
 ### Sample acquisition
 
 For this tutorial, we will be analyzing a subset of the Feng _et al._ (nat. comms, 2015) dataset. The dataset comprises colorectal cancer, advanced adenoma and healthy control samples. We will use 4 colorectal cancer and 4 healthy control paired-end samples.
