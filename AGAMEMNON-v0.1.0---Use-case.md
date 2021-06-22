@@ -133,6 +133,6 @@ Feel free, to define TPS, --cores and mem_mb (in MBs) bases on your resources! <
 
 When the execution of AGAMEMNON is over, move to the "/linux-os/tutorial_results" directory and you'll find nine folders. <br/>
 
-One folder comprising results for each of the samples we analyzed and one folder namely "final" comprising the final abundance estimation file (i.e., one microbial genome per line together with its full NCBI lineage and its read counts) for each of the samples.
+Eight folders comprising results for each of the samples we analyzed and one folder namely "final" comprising the final abundance estimation file (i.e., one microbial genome per line together with its full NCBI lineage and its read counts) for each of the samples.
 
 ***
