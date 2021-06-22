@@ -1,6 +1,8 @@
-### **AGAMEMNON v0.1.0 - User case**
+# **AGAMEMNON v0.1.0 - User case**
 
 <br/>
+
+### Sample acquisition
 
 For this tutorial, we will be analyzing a subset of the Feng _et al._ (nat. comms, 2015) dataset. The dataset comprises colorectal cancer, advanced adenoma and healthy control samples. We will use 4 colorectal cancer and 4 healthy control paired-end samples.
 
@@ -28,4 +30,96 @@ To download the samples, you can use the Linux command wget and the appropriate 
 Alternatively, you can put the above ftp links in a text file (e.g., links.txt) and run the following command:
 
 `wget -i links.txt`
+
+The wget command will download the files in the current working directory unless otherwise specified.
+
+These samples are already pre-processed by the authors and thus, we will use them as they are. In any case, feel free to make additional quality-check and pre-processing using your favorite software.
+
+Finally, we'll put the samples under a common directory; you can put them in the directory of your choice but for the sake of this tutorial, let's call the (_**full**_) directory `/linux-os/data/tutorial_samples/`
+
+
+***
+
+### Microbial reference preparation
+
+We will use the collection of complete representative and reference genomes from NCBI RefSeq database. To retrieve these genomes in FASTA format, you need to do the following:
+
+1. Download the assembly_summary.txt file that provide information that can be used to identify a set of genome assemblies of interest along with their FTP file paths in the RefSeq FTP:
+
+`wget https://ftp.ncbi.nlm.nih.gov/genomes/refseq/bacteria/assembly_summary.txt`
+
+2. Extract the ftp file paths for all latest, representative and reference bacterial genomes:
+
+`awk -F "\t" '$12=="Complete Genome" && $11=="latest" && ($5 == "representative genome" || $5 == "reference genome") {print $20}' assembly_summary.txt > ftpdirpaths.txt`
+
+3. Append the filename of interest (in our case _genomic.fna.gz), to each of the ftp links:
+
+`awk 'BEGIN{FS=OFS="/";filesuffix="genomic.fna.gz"}{ftpdir=;asm=0;file=asm"_"filesuffix;print ftpdir,file}' ftpdirpaths.txt > genomes_to_download.txt`
+
+4. Create the folder "genomes" and download the genomes in there:
+
+`mkdir genomes` <br/>
+`cd genomes` <br/>
+`wget -i genomes_to_download.txt`
+
+5. Uncompress the individual genome files and create a multi-FASTA file comprising all downloaded genomes:
+
+`gunzip *.gz` <br/>
+`cat *.fna > microbial_reference.fa`
+
+Optionally, to save some space, you can remove the individual .fna genome files and keep only the "microbial_reference.fa" file:
+
+`rm *.fna`
+
+
+***
+
+### Building the index
+
+Navigate to the ../AGAMEMNON-v0.1.0/binaries/pufferfish/ directory and run the following command:
+
+`./pufferfish index -r microbial_reference.fa -o /linux-os/puff_index -p 8`
+
+With 8 threads (-p flag), the index building step will take less than an hour and it will consume < 40GB of RAM.
+
+
+***
+
+### Download NCBI taxonomy & Prepare some files needed by AGAMEMNON
+
+Navigate to the ../AGAMEMNON-v0.1.0/scripts/ directory and run the following command:
+
+`bash taxonomy.sh microbial_reference.fa`
+
+
+***
+
+### Quantification of microbial abundances in the downloaded samples
+
+Navigate to the ../AGAMEMNON-v0.1.0/config/ directory and open the config.yml file with your favorite text editor.
+
+Change the parameters into the following:
+
+directories: <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;BINARIES: /linux-os/methods/AGAMEMNON-v0.1.0/binaries <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;CONFIG_DIR: . <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;CONTROL_INDEX: NA <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;HOST_INDEX: NA <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;INDEX_FASTQ: NA <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;PUFFERFISH_INDEX: /linux-os/puff_index <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;RESULTS: /linux-os/tutorial_results <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;SAMPLES_DIR: /linux-os/data/tutorial_samples <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;SCRIPTS: /linux-os/methods/AGAMEMNON-v0.1.0/scripts <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;TAXONOMY_FILE: /linux-os/methods/AGAMEMNON-v0.1.0/Taxonomy/ <br/>
+parameters: <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;ALGORITHM: agamemnon <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;CLEAR_ALL: 'False' <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;FILES_EXT: .fastq.gz <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;HOST_SAM: 'False' <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;MODE: '1' <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;STRATEGY: PE <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;TYPE: DNA <br/>
+resources: <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;MEM_MB: 1 <br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;TPS: 8 <br/>
 
