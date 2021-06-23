@@ -151,7 +151,7 @@ NOTE: Sample names, are the file names inside the "/final/all" folder without th
 
 For the sake of this tutorial, we will use the following phenotypes.tab file:
 
-External.ID	Diagnosis<br/>
+External.ID&nbsp;&nbsp;&nbsp;&nbsp;Diagnosis<br/>
 ERR688505	Carcinoma<br/>
 ERR688513	Carcinoma<br/>
 ERR688517	Carcinoma<br/>
