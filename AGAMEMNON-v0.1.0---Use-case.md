@@ -72,7 +72,7 @@ Optionally, to save some space, you can remove the individual .fna genome files 
 
 ### Building the index
 
-Navigate to the ../AGAMEMNON-v0.1.0/binaries/pufferfish/ directory and run the following command:
+Navigate to the /linux-os/methods/AGAMEMNON-v0.1.0/binaries/pufferfish/ directory and run the following command:
 
 `./pufferfish index -r microbial_reference.fa -o /linux-os/puff_index -p 8`
 
@@ -83,7 +83,7 @@ With 8 threads (-p flag), the index building step will take less than an hour an
 
 ### Download NCBI taxonomy & Prepare auxiliary files for AGAMEMNON
 
-Navigate to the ../AGAMEMNON-v0.1.0/scripts/ directory and run the following command:
+Navigate to the /linux-os/methods/AGAMEMNON-v0.1.0/scripts/ directory and run the following command:
 
 `bash taxonomy.sh microbial_reference.fa`
 
@@ -92,7 +92,7 @@ Navigate to the ../AGAMEMNON-v0.1.0/scripts/ directory and run the following com
 
 ### Quantification of microbial abundances in the downloaded samples
 
-Navigate to the ../AGAMEMNON-v0.1.0/config/ directory and open the config.yml file with your favorite text editor.
+Navigate to the /linux-os/methods/AGAMEMNON-v0.1.0/config/ directory and open the config.yml file with your favorite text editor.
 
 Change the parameters into the following:
 
@@ -167,7 +167,7 @@ Copy/paste the above information inside a text file, make sure that columns in e
 
 Οpen a terminal and run the following command:
 
-`R -e "shiny::runApp('<full_path_to_shinyApp_folder>', launch.browser=TRUE)"`
+`R -e "shiny::runApp('/linux-os/methods/AGAMEMNON-v0.1.0/shinyApp', launch.browser=TRUE)"`
 
 Alternatively, you can run the Shiny application using R Studio. Just open the /linux-os/methods/AGAMEMNON-v0.1.0/shinyApp/ui.R file with Rstudio and press the button "Run App" that appears in the top right corner.
 
