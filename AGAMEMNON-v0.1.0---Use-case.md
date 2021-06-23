@@ -167,8 +167,14 @@ Copy/paste the above information inside a text file, make sure that columns in e
 
 <br/>
 
-Having the phenotypes.tab file, you need to create a folder inside the /shinyApp directory with the name phenoData and move the phenotypes.tab file inside it.
+Μove the "phenotypes.tab" file inside the /linux-os/methods/AGAMEMNON-v0.1.0/shinyApp/phenoData directory.
 
-Now that you have the ../agamemnon/shinyApp/all/{sample_name}.tab and ../agamemnon/shinyApp/phenoData/phenotypes.tab files ready, open a terminal and run the following command:
+Οpen a terminal and run the following command:
 
-R -e "shiny::runApp('<full_path_to_shinyApp_folder>', launch.browser=TRUE)"
+`R -e "shiny::runApp('<full_path_to_shinyApp_folder>', launch.browser=TRUE)"`
+
+<br/>
+
+Alternatively, you can run the Shiny application using R Studio. Just open the /linux-os/methods/AGAMEMNON-v0.1.0/shinyApp/ui.R file with Rstudio and press the button "Run App" that appears in the top right corner.
+
+<br/>
