@@ -136,3 +136,6 @@ When the execution of AGAMEMNON is over, move to the "/linux-os/tutorial_results
 Eight folders comprise results for each analyzed sample. One folder, named "final", features the final abundance estimation file (i.e., a tab-delimited file with one microbial genome per line together with its full NCBI lineage and the estimated read counts) for each sample.
 
 ***
+
+### Downstream analyses using AGAMEMNON's R-Shiny application
+
