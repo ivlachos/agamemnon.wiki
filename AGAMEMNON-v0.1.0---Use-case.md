@@ -161,19 +161,13 @@ ERR688529	Control<br/>
 ERR688530	Control<br/>
 ERR688506	Control<br/>
 
-<br/>
-
 Copy/paste the above information inside a text file, make sure that columns in each line are delimited by a TAB character and save it with the name "phenotypes.tab"!
-
-<br/>
 
 Μove the "phenotypes.tab" file inside the /linux-os/methods/AGAMEMNON-v0.1.0/shinyApp/phenoData directory.
 
 Οpen a terminal and run the following command:
 
 `R -e "shiny::runApp('<full_path_to_shinyApp_folder>', launch.browser=TRUE)"`
-
-<br/>
 
 Alternatively, you can run the Shiny application using R Studio. Just open the /linux-os/methods/AGAMEMNON-v0.1.0/shinyApp/ui.R file with Rstudio and press the button "Run App" that appears in the top right corner.
 
