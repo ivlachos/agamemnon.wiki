@@ -133,9 +133,38 @@ Feel free to define TPS, --cores and mem_mb (in MBs) based on your resources! </
 
 When the execution of AGAMEMNON is over, move to the "/linux-os/tutorial_results" directory and you will find nine folders. <br/>
 
-Eight folders comprise results for each analyzed sample. One folder, named "final", features the final abundance estimation file (i.e., a tab-delimited file with one microbial genome per line together with its full NCBI lineage and the estimated read counts) for each sample.
+Eight folders comprise results for each analyzed sample. One folder, named "final/all/", features the final abundance estimation file (i.e., a tab-delimited file with one microbial genome per line together with its full NCBI lineage and the estimated read counts) for each sample.
 
 ***
 
 ### Downstream analyses using AGAMEMNON's R-Shiny application
 
+Before running the Shiny application, first we need to move the "final/all" folder comprising the final quantification results to the /linux-os/methods/AGAMEMNON-v0.1.0/shinyApp folder.
+
+In addition, we need to have a text file containing the phenotype information for our samples.
+
+The file must be named phenotypes.tab and needs to be a tab-delimited text file with the first column having the sample names and the rest of the columns having the phenotypic characteristics.
+
+The header of the first column must have the name **External ID**.
+
+NOTE: Sample names, are the file names inside the "/final/all" folder without the ".tab" extension!
+
+For the sake of this tutorial, we will use the following phenotypes.tab file:
+
+> External.ID	Diagnosis
+> ERR688505	Carcinoma
+> ERR688513	Carcinoma
+> ERR688517	Carcinoma
+> ERR688534	Carcinoma
+> ERR688528	Control
+> ERR688529	Control
+> ERR688530	Control
+> ERR688506	Control
+<br/>
+Copy/paste the above information inside a text file and save it with the name "phenotypes.tab"!
+
+Having the phenotypes.tab file, you need to create a folder inside the /shinyApp directory with the name phenoData and move the phenotypes.tab file inside it.
+
+Now that you have the ../agamemnon/shinyApp/all/{sample_name}.tab and ../agamemnon/shinyApp/phenoData/phenotypes.tab files ready, open a terminal and run the following command:
+
+R -e "shiny::runApp('<full_path_to_shinyApp_folder>', launch.browser=TRUE)"
