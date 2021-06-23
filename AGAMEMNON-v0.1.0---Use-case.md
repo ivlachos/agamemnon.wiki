@@ -151,7 +151,7 @@ NOTE: Sample names, are the file names inside the "/final/all" folder without th
 
 For the sake of this tutorial, we will use the following phenotypes.tab file:
 
-External.ID&nbsp;&nbsp;&nbsp;&nbsp;Diagnosis<br/>
+External.ID     Diagnosis<br/>
 ERR688505	Carcinoma<br/>
 ERR688513	Carcinoma<br/>
 ERR688517	Carcinoma<br/>
@@ -163,7 +163,7 @@ ERR688506	Control<br/>
 
 <br/>
 
-Copy/paste the above information inside a text file and save it with the name "phenotypes.tab"!
+Copy/paste the above information inside a text file, make sure that columns in each line are delimited by a TAB character and save it with the name "phenotypes.tab"!
 
 <br/>
 
