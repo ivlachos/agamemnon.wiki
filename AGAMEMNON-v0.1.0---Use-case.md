@@ -31,7 +31,7 @@ The wget command will download the files in the current working directory unless
 
 These samples are already pre-processed by the authors and thus, we will use them as they are. In any case, feel free to make additional quality-check and pre-processing using your favorite software.
 
-Finally, we'll put the samples under a common directory; you can put them in the directory of your choice but for the sake of this tutorial, let's call the (_**full**_) directory `/linux-os/data/tutorial_samples/`
+Finally, we will put the samples under a common directory; you can put them in the directory of your choice but for the sake of this tutorial, let's call the (_**full**_) directory `/linux-os/data/tutorial_samples/`
 
 
 ***
@@ -131,7 +131,7 @@ In our example, AGAMEMNON will need ~38 GB of RAM per sample. Given that we allo
 
 Feel free to define TPS, --cores and mem_mb (in MBs) based on your resources! </br>
 
-When the execution of AGAMEMNON is over, move to the "/linux-os/tutorial_results" directory and you'll find nine folders. <br/>
+When the execution of AGAMEMNON is over, move to the "/linux-os/tutorial_results" directory and you will find nine folders. <br/>
 
 Eight folders comprise results for each analyzed sample. One folder, named "final", features the final abundance estimation file (i.e., a tab-delimited file with one microbial genome per line together with its full NCBI lineage and the estimated read counts) for each sample.
 
