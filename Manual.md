@@ -6,10 +6,10 @@ To build an index, you need a multi-FASTA file containing microbial/viral genome
 
 **NOTE:** The headers of the FASTA file need to start with the NCBI Accession Number followed by anything else.
 
-For example:
-`>NC_013791.2 Bacillus pseudofirmus OF4, complete genome`
-`>NC_004061.1 Buchnera aphidicola str. Sg (Schizaphis graminum), complete genome`
-`>NC_002977.6 Methylococcus capsulatus str. Bath, complete genome`
+For example: <br/>
+`>NC_013791.2 Bacillus pseudofirmus OF4, complete genome`<br/>
+`>NC_004061.1 Buchnera aphidicola str. Sg (Schizaphis graminum), complete genome`<br/>
+`>NC_002977.6 Methylococcus capsulatus str. Bath, complete genome`<br/>
 
 The headers above, are all valid!
 
