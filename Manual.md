@@ -55,6 +55,7 @@ In order to quantify the abundances of microbial genomes using AGAMEMNON, you fi
 | MEM_MB | Default: 1 - (do not edit) |
 | TPS | Number of threads to be used **per sample** - default: 8 |</br>
 
+
 </br>**MODE 1:** Quantification of microbial abundances in **Shotgun Metagenomics/Metatranscriptomics** NGS samples.</br>
 
 In MODE 1, AGAMEMNON will directly quantify the abundances of microbial genomes in Shotgun Metagenomics / Metatranscriptomics samples and thus, the parameters CONTROL_INDEX, HOST_INDEX, INDEX_FASTQ, HOST_SAM and TYPE are not necessary for the execution of the pipeline. Even if you chnage the default value ("NA"), it won't make any difference in the execution process.</br>
