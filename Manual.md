@@ -24,3 +24,8 @@ Were <reference.fasta> is a multi-FASTA file containing microbial/viral genomes,
 For additional indexing options (i.e k-mer size (default = 31)) simply run:
 
 `./pufferfish index`
+
+***
+
+## QUANTIFYING MICROBIAL ABUNDANCES
+
