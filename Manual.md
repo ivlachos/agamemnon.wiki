@@ -67,7 +67,11 @@ In MODE 1, AGAMEMNON directly quantifies the abundances of microbial genomes in 
 To align sequencing reads against the host's genome and control sequences, AGAMEMNON utilizes HISAT2. You can download the ready-to-use indexes for both Homo sapiens (UCSC hg19) and Mus musculus (UCSC mm10) species following this link: http://www.ccb.jhu.edu/software/hisat/manual.shtml.</br>
 Alternatively, you can build your own HISAT2 index using custom parameters and/or different genomes.</br>
 
-**After filling the parameters above, the second step before the execution of AGAMEMNON is to navigate to the ../agamemnon/scripts/ directory and run the following command:**</br>
+
+***
+
+
+**After filling the parameters of the configuration file, the second step before the execution of AGAMEMNON is to navigate to the ../agamemnon/scripts/ directory and run the following command:**</br>
 
 **`bash taxonomy.sh <reference.fasta>`**</br>
 
