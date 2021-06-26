@@ -31,7 +31,7 @@ For additional indexing options (i.e k-mer size (default = 31)) simply run:
 
 In order to quantify the abundances of microbial genomes using AGAMEMNON, you first need to fill the parameters of a configuration file (config.yml).
 
-The parameters of the config.yml file, are listed below: <br/>
+**The parameters of the config.yml file, are listed below:** <br/>
 
 | Parameters | Description |
 | :--- | :--- |
@@ -55,4 +55,31 @@ The parameters of the config.yml file, are listed below: <br/>
 | MEM_MB | Default: 1 - (do not edit) |
 | TPS | Number of threads to be used **per sample** - default: 8 |</br>
 
+</br>**MODE 1:** Quantification of microbial abundances in **Shotgun Metagenomics/Metatranscriptomics** NGS samples.</br>
 
+In MODE 1, AGAMEMNON will directly quantify the abundances of microbial genomes in Shotgun Metagenomics / Metatranscriptomics samples and thus, the parameters CONTROL_INDEX, HOST_INDEX, INDEX_FASTQ, HOST_SAM and TYPE are not necessary for the execution of the pipeline. Even if you chnage the default value ("NA"), it won't make any difference in the execution process.</br>
+
+**MODE 2:** Quantification of microbial abundances in **host-specific RNA/DNA** NGS samples.</br>
+
+<p align="justify">In MODE 2, at first, AGAMEMNON will align the sequencing reads against the host's genome/transcriptome using HISAT2, then against the selected control index (default: phix genome) and finally, it will quantify the abundances of microbial genomes in the remaining (unmapped) reads.</p>
+
+To align sequencing reads against the host's genome and control sequences, AGAMEMNON is using HISAT2. You can download the ready-to-use indexes for both Homo sapiens (UCSC hg19) and Mus musculus (UCSC mm10) species following this link: http://www.ccb.jhu.edu/software/hisat/manual.shtml.</br>
+Alternatively, you can build your own HISAT2 index using custom parameters and/or different genomes.</br>
+
+**After filling the parameters above, the second step before the execution of AGAMEMNON is to navigate to the ../agamemnon/scripts/ directory and run the following command:**</br>
+
+**`bash taxonomy.sh <reference.fasta>`**</br>
+
+where the <reference.fasta> is the multi-FASTA file previously used to build the Pufferfish index. This command will both download the needed NCBI taxonomy files and find the TaxIDs for every Accession Number present in the multi-FASTA file.</br>
+
+**Finally, to execute AGAMEMNON, use the following command:**</br>
+
+**`snakemake --snakefile ../agamemnon/AGAMEMNON --cores <N> --resources mem_mb=<T>`**</br>
+
+In the above command, "AGAMEMNON" is the snakemake file in the ../agamemnon/ directory, "--cores" refers to the maximum number of threads allowed to be used by AGAMEMNON and "mem_mb" refers to the maximum amount of RAM memory **(in MB)** allowed to be allocated to AGAMEMNON.</br>
+
+Using the parameters "--cores", "mem_mb" and "TPS" (in the config.yml) file, AGAMEMNON will (automatically) make the best out of the available resources.</br>
+
+If you want to display what would be done (test if the workflow is defined properly) but not actually execute AGAMEMNON, Snakemake gives the option **--dryrun** which prints a summary of the DAG of jobs (without really executing any job). This is useful in cases where a user has a large number of samples to analyse and she wants to be sure that everything is set up properly.</br>
+
+After the execution of AGAMEMNON is finished, the results folder will contain the "../final/all" directory with a tab-delimited results file for every sample analysed, containing the microbial abundances together with their full lineage and TaxIDs. The results folder will also contain a folder for every sample, containing log files and if the value of "CLEAR_ALL" was setted to "False", it will also contain the **mappings.pam** file produced by Pufferfish and the **quant.sf** file produced by the quantification method. If AGAMEMNON was executed in MODE 2 with the "HOST_SAM" parameter setted to "True", the results folder will also contain the SAM files produced by HISAT2.</br>
