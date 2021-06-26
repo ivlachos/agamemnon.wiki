@@ -92,7 +92,7 @@ After the execution of AGAMEMNON is finished, the results folder will contain th
 
 ***
 
-**SHINY APPLICATION**</br>
+## SHINY APPLICATION</br>
 
 We also offer a Shiny application where users can visualize and explore the quantification results produced by AGAMEMNON as well as perform differential abundance/expression analyses and conduct diversity index analysis.</br>
 
