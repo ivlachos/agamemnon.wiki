@@ -23,5 +23,5 @@ Open a Linux terminal, navigate to the "**agamemnon**" folder and execute the fo
 
 This command will download and install Pufferfish, Puffaligner, Cedar and HISAT2. It will also create the AGAMEMNON hierarchy and remove unnecessary files after installation is over. <br/>
 
-
+If the installation (through the install.sh file) is completed successfully and considering that the dependencies are met by your system (Snakemake, R, Shiny) then you are ready to go!
 
