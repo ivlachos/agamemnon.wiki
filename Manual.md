@@ -58,13 +58,13 @@ In order to quantify the abundances of microbial genomes using AGAMEMNON, you fi
 
 <br/>**MODE 1:** Quantification of microbial abundances in **Shotgun Metagenomics/Metatranscriptomics** NGS samples.</br>
 
-In MODE 1, AGAMEMNON will directly quantify the abundances of microbial genomes in Shotgun Metagenomics / Metatranscriptomics samples and thus, the parameters CONTROL_INDEX, HOST_INDEX, INDEX_FASTQ, HOST_SAM and TYPE are not necessary for the execution of the pipeline. Even if you chnage the default value ("NA"), it won't make any difference in the execution process.</br>
+In MODE 1, AGAMEMNON directly quantifies the abundances of microbial genomes in Shotgun Metagenomics / Metatranscriptomics samples and thus, the parameters CONTROL_INDEX, HOST_INDEX, INDEX_FASTQ, HOST_SAM and TYPE are not necessary for the execution of the pipeline. Even if you change the default value ("NA"), it won't make any difference in the execution process.</br>
 
-**MODE 2:** Quantification of microbial abundances in **host-specific RNA/DNA** NGS samples.</br>
+<br/>**MODE 2:** Quantification of microbial abundances in **host-specific RNA/DNA** NGS samples.</br>
 
 <p align="justify">In MODE 2, at first, AGAMEMNON will align the sequencing reads against the host's genome/transcriptome using HISAT2, then against the selected control index (default: phix genome) and finally, it will quantify the abundances of microbial genomes in the remaining (unmapped) reads.</p>
 
-To align sequencing reads against the host's genome and control sequences, AGAMEMNON is using HISAT2. You can download the ready-to-use indexes for both Homo sapiens (UCSC hg19) and Mus musculus (UCSC mm10) species following this link: http://www.ccb.jhu.edu/software/hisat/manual.shtml.</br>
+To align sequencing reads against the host's genome and control sequences, AGAMEMNON utilizes HISAT2. You can download the ready-to-use indexes for both Homo sapiens (UCSC hg19) and Mus musculus (UCSC mm10) species following this link: http://www.ccb.jhu.edu/software/hisat/manual.shtml.</br>
 Alternatively, you can build your own HISAT2 index using custom parameters and/or different genomes.</br>
 
 **After filling the parameters above, the second step before the execution of AGAMEMNON is to navigate to the ../agamemnon/scripts/ directory and run the following command:**</br>
