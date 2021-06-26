@@ -87,4 +87,33 @@ Using the parameters "--cores", "mem_mb" and "TPS" (in the config.yml) file, AGA
 
 If you want to display what would be done (test if the workflow is defined properly) but not actually execute AGAMEMNON, Snakemake gives the option **--dryrun** which prints a summary of the DAG of jobs (without really executing any job). This is useful in cases where a user has a large number of samples to analyse and she wants to be sure that everything is set up properly.</br>
 
-After the execution of AGAMEMNON is finished, the results folder will contain the "../final/all" directory with a tab-delimited results file for every sample analysed, containing the microbial abundances together with their full lineage and TaxIDs. The results folder will also contain a folder for every sample, containing log files and if the value of "CLEAR_ALL" was setted to "False", it will also contain the **mappings.pam** file produced by Pufferfish and the **quant.sf** file produced by the quantification method. If AGAMEMNON was executed in MODE 2 with the "HOST_SAM" parameter setted to "True", the results folder will also contain the SAM files produced by HISAT2.</br>
+After the execution of AGAMEMNON is finished, the results folder will contain the "../final/all" directory with a tab-delimited results file for every sample analysed, containing the microbial abundances together with their full lineage and TaxIDs. The results folder will also contain a folder for every sample, containing log files and if the value of "CLEAR_ALL" was setted to "False", it will also contain the **mappings.pam** file produced by Pufferfish and the **quant.sf** file produced by the quantification method. If AGAMEMNON was executed in MODE 2 with the "HOST_SAM" parameter setted to "True", the results folder will also contain the SAM files produced by HISAT2.<br/>
+
+
+***
+
+**SHINY APPLICATION**</br>
+
+We also offer a Shiny application where users can visualize and explore the quantification results produced by AGAMEMNON as well as perform differential abundance/expression analyses and conduct diversity index analysis.</br>
+
+Before running the application, first you need to move the **/all folder** containing the quantification results to the **agamemnon/shinyApp** folder.</br>
+
+In addition, you need to have a text file containing the phenotype information for your samples.</br>
+
+The file must be named **phenotypes.tab** and needs to be a **tab-delimited** text file with the first column having the samples names and the rest of the columns having the phenotypic characteristics.</br>
+
+The header of the first column must have the name **External ID**.</br>
+
+**NOTE:** Samples names, are the file names inside the ../final/all directory without the .tab extension!
+
+If you don't have phenotypic charasteristics for your samples, you need to provide at least a file including the first column with the samples names ("External ID") and a second column having a condition or random numbers. You can find an example of a phenotypes.tab file containing the minimum information inside the shinyApp folder.</br>
+
+Having the **phenotypes.tab** file, you need to create a folder inside the /shinyApp directory with the name **phenoData** and move the phenotypes.tab file inside it.</br>
+
+Now that you have the **../agamemnon/shinyApp/all/{sample_name}.tab** and **../agamemnon/shinyApp/phenoData/phenotypes.tab** files ready, open a terminal and run the following command:</br>
+
+**`R -e "shiny::runApp('<full_path_to_shinyApp_folder>', launch.browser=TRUE)"`**</br>
+
+This will open the Shiny Application using your default browser and you can start using the Application.</br>
+
+You can also run the Shiny Application using R Studio. Just open the ../agamemnon/shinyApp/ui.R file with Rstudio and press the button **"Run App"** that appears in the top right corner.
