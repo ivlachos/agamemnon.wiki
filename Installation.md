@@ -7,5 +7,8 @@
 ***
 
 
-## Download AGAMEMNON and install its components: <br/>
+## Download AGAMEMNON and install its components <br/>
 
+You can download AGAMEMNON using the following terminal command:
+
+`git clone https://github.com/ivlachos/agamemnon.git`
