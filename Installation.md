@@ -15,4 +15,5 @@ You can download AGAMEMNON using the following terminal command:
 
 Alternatively, you can download AGAMEMNON using github web interface.
 
-**NOTE:** If you download AGAMEMNON through a web-browser, make sure to change rename "**agamemnon-master**" to "**agamemnon**".
+**NOTE:** If you download AGAMEMNON through a web-browser, make sure to change rename "**agamemnon-master**" to "**agamemnon**". <br/>
+
