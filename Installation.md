@@ -7,7 +7,7 @@
 ***
 
 
-## Download AGAMEMNON and install its components <br/>
+## Installation <br/>
 
 You can download AGAMEMNON using the following terminal command:
 
