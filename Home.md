@@ -9,4 +9,3 @@ Welcome to the AGAMEMNON Wiki Page.
 
 
 ***
-AGAMEMNON is currently under review in Genome biology.
