@@ -50,7 +50,7 @@ We will use the collection of complete representative and reference genomes from
 
 3. Append the filename of interest (in our case _genomic.fna.gz), to each of the ftp links:
 
-`awk 'BEGIN{FS=OFS="/";filesuffix="genomic.fna.gz"}{ftpdir=;asm=0;file=asm"_"filesuffix;print ftpdir,file}' ftpdirpaths.txt > genomes_to_download.txt`
+`awk 'BEGIN{FS=OFS="/";filesuffix="genomic.fna.gz"}{ftpdir=$0;asm=$10;file=asm"_"filesuffix;print ftpdir,file}' ftpdirpaths.txt > genomes_to_download.txt`
 
 4. Create the folder "genomes" and download the genomes in there:
 
